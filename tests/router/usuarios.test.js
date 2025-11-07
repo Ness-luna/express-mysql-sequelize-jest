@@ -58,7 +58,7 @@ test('PUT /api/usuarios/:id no encontro el id', async () => {
   const usuario = await Usuario.create({nombre: 'NombreTest', email: 'email@test.com', pass: 'test123456'});
   const response = await request(server)
     .put(`/api/usuarios/${usuario.id}`);
-  expect(response.status).toBe(400)
+  expect(response.status).toBe(404)
   expect(response.body.message).toBe('No se ha encontrado el id del usuario que desea modificar');
 })
 

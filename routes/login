@@ -1,0 +1,21 @@
+const { Router } = require('express');
+const authService = require('../auth/AuthService');
+
+const router = Router();
+router.post('/login', (req, res) => {
+  const { email, pass } = req.body;
+  if (!email || !pass) return res.status(400).json({ error: 'Faltan credenciales' });
+
+  // TODO: valida contra tu DB y hash de contraseña
+  const payload = { sub: '1', email, role: 'admin' };
+
+  const token = authService.generateToken(payload, {
+    issuer: 'tu-sistema',
+    audience: 'tus-usuarios',
+    expiresIn: '1h'
+  });
+
+  res.json({ access_token: token, token_type: 'Bearer', expires_in: 3600 });
+});
+
+module.exports = router;
